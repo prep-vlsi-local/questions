@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1 (Part 1): Digital Q&A (50 Questions) - VLSI Handbook</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MathJax Configuration -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        .qa-card { background: white; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .qa-header { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 15px 20px; font-weight: 700; color: #0f172a; border-top-left-radius: 8px; border-top-right-radius: 8px; }
+        .qa-body { padding: 20px; }
+        .q-number { background: #0b3d91; color: white; padding: 3px 10px; border-radius: 4px; font-size: 0.85rem; margin-right: 10px; }
+        .tricky-badge { background: #dc2626; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; float: right; }
+        .concept-box { background-color: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 15px; margin-top: 15px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+        .trap-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 15px; margin-top: 15px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+        .equation-box { background: #f8f9fa; padding: 15px; border-radius: 4px; border: 1px solid #dee2e6; text-align: center; font-size: 1.1rem; margin: 15px 0; overflow-x: auto; }
+        .svg-container { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; text-align: center; margin: 20px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .kmap-table th, .kmap-table td { border: 1px solid #333; text-align: center; width: 50px; height: 50px; font-size: 1.2rem; }
+        .kmap-table { margin: 0 auto; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-microchip me-2"></i>VLSI Handbook</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Digital Q&A (Part 1)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="digital_part2.html">Part 2</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-dark text-white py-4 mb-4 shadow">
+        <div class="container">
+            <h2>Chapter 1: Digital Electronics — Part 1 (Q1 to Q50)</h2>
+            <p class="mb-0 text-info">Logic Gates, Universal Logic, Boolean Algebra, and Karnaugh Maps</p>
+        </div>
+    </header>
+
+    <main class="container my-4">
+
+        <!-- ================= SECTION 1: LOGIC GATES & UNIVERSAL LOGIC ================= -->
+        <h3 class="text-primary border-bottom pb-2 mb-4"><i class="fa-solid fa-microchip me-2"></i>1. Logic Gates & Universal Logic</h3>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q1</span> What defines a "Universal Gate"?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A Universal Gate is a logic gate that can be used to implement ANY boolean function (AND, OR, NOT, XOR, XNOR) without requiring any other type of gate. The two standard universal gates are <strong>NAND</strong> and <strong>NOR</strong>.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q2</span> Why is NAND universally preferred over NOR in ASIC standard cell libraries?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> In CMOS technology, electrons (majority carriers in NMOS) have 2-3x higher mobility than holes (majority carriers in PMOS). A NAND gate puts the faster NMOS transistors in series and the slower PMOS transistors in parallel. A NOR gate does the opposite, forcing the slower PMOS into series. To match a NAND's speed, a NOR gate's PMOS must be heavily upsized, resulting in a larger area and higher input capacitance. Therefore, NAND is faster and smaller.</p>
+            </div>
+        </div>
+
+        <!-- SVG DIAGRAM: CMOS NAND -->
+        <div class="svg-container">
+            <h5 class="text-dark mb-3">CMOS NAND Gate Structure</h5>
+            <svg width="250" height="250" viewBox="0 0 250 250">
+                <text x="10" y="20" fill="red" font-weight="bold">VDD</text>
+                <line x1="50" y1="30" x2="150" y2="30" stroke="red" stroke-width="3"/>
+                <!-- PMOS parallel -->
+                <line x1="75" y1="30" x2="75" y2="90" stroke="black" stroke-width="2"/>
+                <line x1="125" y1="30" x2="125" y2="90" stroke="black" stroke-width="2"/>
+                <circle cx="75" cy="80" r="4" fill="white" stroke="black"/>
+                <circle cx="125" cy="80" r="4" fill="white" stroke="black"/>
+                <line x1="60" y1="80" x2="50" y2="80" stroke="black" stroke-width="2"/>
+                <line x1="140" y1="80" x2="150" y2="80" stroke="black" stroke-width="2"/>
+                <text x="35" y="85">A</text>
+                <text x="160" y="85">B</text>
+                <!-- Output Node -->
+                <line x1="75" y1="110" x2="100" y2="130" stroke="black" stroke-width="2"/>
+                <line x1="125" y1="110" x2="100" y2="130" stroke="black" stroke-width="2"/>
+                <line x1="100" y1="130" x2="160" y2="130" stroke="blue" stroke-width="3"/>
+                <text x="170" y="135" fill="blue" font-weight="bold">OUT</text>
+                <!-- NMOS Series -->
+                <line x1="100" y1="130" x2="100" y2="150" stroke="black" stroke-width="2"/>
+                <line x1="85" y1="160" x2="75" y2="160" stroke="black" stroke-width="2"/>
+                <text x="60" y="165">A</text>
+                <line x1="100" y1="170" x2="100" y2="190" stroke="black" stroke-width="2"/>
+                <line x1="85" y1="200" x2="75" y2="200" stroke="black" stroke-width="2"/>
+                <text x="60" y="205">B</text>
+                <line x1="100" y1="210" x2="100" y2="230" stroke="black" stroke-width="2"/>
+                <!-- GND -->
+                <line x1="80" y1="230" x2="120" y2="230" stroke="black" stroke-width="3"/>
+                <text x="130" y="235" font-weight="bold">GND</text>
+            </svg>
+            <p class="text-muted small">Parallel PMOS (Fast) + Series NMOS (Fast) = Optimal Gate.</p>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q3</span> How do you implement a NOT gate using a NAND gate?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Tie both inputs of the NAND gate together. $A \text{ NAND } A = (A \cdot A)' = A'$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q4</span> How do you implement an AND gate using NAND gates?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> It requires 2 NAND gates. The first NAND gate produces $(A \cdot B)'$. The second NAND gate is configured as a NOT gate (inputs tied together) to invert the result, producing $A \cdot B$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q5</span> How do you implement an OR gate using NAND gates?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> It requires 3 NAND gates. Apply De Morgan's Law: $A + B = (A' \cdot B')'$. 
+                <br>1. Use one NAND as a NOT gate to generate $A'$.
+                <br>2. Use a second NAND as a NOT gate to generate $B'$.
+                <br>3. Feed $A'$ and $B'$ into a third NAND gate.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q6</span> <span class="tricky-badge">Numerical</span> How many 2-input NAND gates are strictly required to build a 2-input XOR gate?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> <strong>4 NAND gates.</strong> 
+                <br>G1 = $A \text{ NAND } B$
+                <br>G2 = $A \text{ NAND } G1$
+                <br>G3 = $B \text{ NAND } G1$
+                <br>Output = $G2 \text{ NAND } G3$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q7</span> How many 2-input NAND gates are required to build an XNOR gate?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> <strong>5 NAND gates.</strong> You use the 4 NAND gates required for the XOR, and then add a 5th NAND gate configured as an inverter at the output.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q8</span> How many 2-input NOR gates are required to build an XNOR gate?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> <strong>4 NOR gates.</strong> (Due to duality, NOR builds XNOR in 4 gates, while it takes 5 NOR gates to build an XOR).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q9</span> What is an Open-Drain (or Open-Collector) output?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A logic gate output that only has a pull-down transistor (NMOS) and no pull-up transistor. It can actively drive a Logic 0, but to drive a Logic 1, it relies on an external pull-up resistor. This allows multiple outputs to be safely tied together to a single wire.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q10</span> What logic function is implicitly created when multiple Open-Drain outputs are tied together?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> <strong>Wired-AND.</strong> If <em>any</em> open-drain gate outputs a 0, it pulls the entire shared wire to Ground (0). The wire will only be a 1 if <em>all</em> gates are OFF (allowing the resistor to pull it high). This perfectly mimics an AND gate behavior.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q11</span> What is a Tri-state Buffer?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A buffer with a control enable pin. It has three states: Logic 0, Logic 1, and High-Impedance ($Z$). When the enable is OFF, the buffer disconnects from the wire, allowing other devices to drive the shared bus without short circuits.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q12</span> Explain the Parity generation property of the XOR gate.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> An XOR gate acts as an <strong>Odd Parity Generator/Checker</strong>. It outputs a 1 if there is an odd number of 1s at its inputs. If you cascade a 100-input XOR tree, the final output will be 1 if and only if an odd number of the 100 inputs are 1.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q13</span> Explain the Equality detection property of the XNOR gate.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> An XNOR gate acts as an <strong>Equality Detector</strong>. It outputs a 1 if and only if both its inputs are exactly the same ($00 \rightarrow 1$, $11 \rightarrow 1$). This is the foundational block of digital comparators.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q14</span> <span class="tricky-badge">Tricky</span> How can you dynamically use an XOR gate as a programmable inverter?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Tie one input of the XOR gate to a control signal, and feed data into the other.
+                <br>&bull; If Control = 0: $A \oplus 0 = A$ (Acts as a Buffer).
+                <br>&bull; If Control = 1: $A \oplus 1 = A'$ (Acts as an Inverter).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q15</span> What is a Schmitt Trigger gate, and why is it used?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A logic gate with <strong>Hysteresis</strong>. It has two different switching thresholds: a higher voltage threshold for a rising input (0 to 1) and a lower voltage threshold for a falling input (1 to 0). It is used to clean up noisy, slow-transitioning analog signals (like debouncing a mechanical button) into crisp digital edges.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q16</span> What is a CMOS Transmission Gate (TG)?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> An NMOS and a PMOS transistor connected in parallel, controlled by complementary enable signals. It acts as an ideal bidirectional switch that can pass both a strong 1 (via PMOS) and a strong 0 (via NMOS) without any threshold voltage drops.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q17</span> <span class="tricky-badge">Tricky</span> Can a Transmission Gate be used to build logic?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Yes! Pass-Transistor Logic (PTL) uses transmission gates to build incredibly dense logic. For example, a 2:1 MUX can be built using just two transmission gates (4 transistors) instead of standard CMOS logic gates (12 transistors). However, it lacks drive strength and requires buffering.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q18</span> What happens if both inputs of an XOR gate are tied to the same signal $A$?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> $A \oplus A = 0$. It will perpetually output Logic 0. Conversely, an XNOR gate with inputs tied together will perpetually output Logic 1 ($A \odot A = 1$).</p>
+            </div>
+        </div>
+
+
+        <!-- ================= SECTION 2: BOOLEAN ALGEBRA & MINIMIZATION ================= -->
+        <h3 class="text-primary border-bottom pb-2 my-4"><i class="fa-solid fa-calculator me-2"></i>2. Boolean Algebra & Minimization</h3>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q19</span> State De Morgan's Laws.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong>
+                <br>1. $(A \cdot B)' = A' + B'$ (The complement of a product is the sum of the complements).
+                <br>2. $(A + B)' = A' \cdot B'$ (The complement of a sum is the product of the complements).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q20</span> State the Consensus Theorem.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> $AB + A'C + BC = AB + A'C$. 
+                <br>The term $BC$ is redundant (the "consensus" term) and can be dropped. This occurs because the variables in $BC$ are paired with a variable $A$ and its complement $A'$ in the other two terms.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q21</span> <span class="tricky-badge">Whiteboard</span> Minimize the expression: $Y = AB' + A'C + BC$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> This is a classic trap. Does the consensus theorem apply here? 
+                <br>The terms are $A \cdot B'$ and $A' \cdot C$. The consensus of these two terms is $B' \cdot C$. 
+                <br>However, the third term in the equation is $BC$, NOT $B'C$. 
+                <br>Therefore, the consensus theorem does <strong>NOT</strong> apply, and the expression <strong>cannot be further minimized</strong>. $Y = AB' + A'C + BC$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q22</span> Simplify the Boolean expression: $Y = A + AB$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Use the Absorption Law. 
+                <br>$Y = A(1 + B)$
+                <br>Since $(1 + B) = 1$, 
+                <br>$Y = A(1) = A$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q23</span> Simplify the Boolean expression: $Y = A + A'B$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Distributive law variation.
+                <br>$Y = (A + A')(A + B)$
+                <br>Since $(A + A') = 1$, 
+                <br>$Y = A + B$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q24</span> Simplify the expression: $Y = (A+B)(A+C)$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> 
+                <br>$Y = AA + AC + AB + BC$
+                <br>$Y = A + A(C + B) + BC$
+                <br>$Y = A(1 + C + B) + BC$
+                <br>$Y = A + BC$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q25</span> What is the Principle of Duality in Boolean Algebra?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Every algebraic identity remains valid if you swap all OR operators ($+$) with AND operators ($\cdot$), swap all ANDs with ORs, swap all 1s with 0s, and swap all 0s with 1s. Variables are NOT complemented.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q26</span> Define Sum of Products (SOP) vs Product of Sums (POS).</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong>
+                <br>&bull; <strong>SOP:</strong> A boolean expression consisting of OR'ed AND terms (e.g., $Y = AB + CD$). Implemented using an AND-OR or NAND-NAND gate structure.
+                <br>&bull; <strong>POS:</strong> A boolean expression consisting of AND'ed OR terms (e.g., $Y = (A+B)(C+D)$). Implemented using an OR-AND or NOR-NOR structure.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q27</span> What is a Minterm?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A product (AND) term in an SOP expression that contains exactly one instance of <strong>every single variable</strong> in the function, either complemented or uncomplemented. A minterm evaluates to 1 for exactly one row of the truth table.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q28</span> What is a Maxterm?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A sum (OR) term in a POS expression that contains exactly one instance of every variable. A maxterm evaluates to 0 for exactly one row of the truth table.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q29</span> <span class="tricky-badge">Numerical</span> A 3-variable function is defined by Minterms: $Y = \Sigma m(0, 1, 4, 7)$. Represent this in POS Maxterm form.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> The Maxterms are simply all the missing indices from the Minterm set. Since it is a 3-variable function, there are 8 possible states (0 to 7).
+                <br>$Y = \Pi M(2, 3, 5, 6)$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q30</span> State Shannon's Expansion Theorem.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Any boolean function $F(A, B, C...)$ can be expanded around a specific variable (e.g., $A$) as:
+                <br>$F = A \cdot F(1, B, C...) + A' \cdot F(0, B, C...)$.
+                <br>This is the fundamental math used to map any boolean equation to a Multiplexer (MUX).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q31</span> What is a Functionally Complete Set?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A set of logic gates that can be used to construct any possible boolean function. Examples include {NAND}, {NOR}, {AND, OR, NOT}, and {MUX 2:1}.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q32</span> <span class="tricky-badge">Tricky</span> Are the sets {AND, OR} or {XOR, XNOR} functionally complete?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> <strong>NO.</strong> 
+                <br>{AND, OR} lacks inversion, so you can never implement a NOT gate.
+                <br>{XOR, XNOR} cannot isolate individual variables (they are parity functions), so they cannot implement basic AND/OR logic without constant 0/1 inputs, and even then, they cannot form a complete basis alone.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q33</span> Why does minimizing Boolean logic save power in VLSI?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Minimizing the boolean equation reduces the total number of logic gates required. Fewer logic gates mean fewer transistors, which directly reduces the total switched capacitance ($C_{load}$), dropping Dynamic Power ($P = \alpha C V^2 f$).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q34</span> Simplify $A \oplus B \oplus A$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Because XOR is associative and commutative, we can rearrange: 
+                <br>$(A \oplus A) \oplus B$
+                <br>Since any variable XOR'd with itself is 0: $0 \oplus B = B$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q35</span> Write the boolean equation for a 2-bit Equality Comparator ($A=B$).</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> The outputs are equal if $A_0 == B_0$ AND $A_1 == B_1$. We use XNOR for equality.
+                <br>$Y = (A_0 \odot B_0) \cdot (A_1 \odot B_1)$.</p>
+            </div>
+        </div>
+
+
+        <!-- ================= SECTION 3: KARNAUGH MAPS & OPTIMIZATION ================= -->
+        <h3 class="text-primary border-bottom pb-2 my-4"><i class="fa-solid fa-border-all me-2"></i>3. Karnaugh Maps & Logic Optimization</h3>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q36</span> What is a Karnaugh Map (K-Map)?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A visual 2D grid used to systematically minimize boolean algebraic expressions. It organizes the truth table so that visually grouping adjacent 1s automatically applies the minimization rule $Ax + Ax' = A$.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q37</span> Why must the axes of a K-Map be labeled using Gray Code (e.g., 00, 01, 11, 10)?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> In Gray code, only exactly 1 bit changes between any two adjacent columns or rows. This ensures that any two physically adjacent cells in the K-Map differ by only one variable, making them mathematically eligible for minimization.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q38</span> Define an "Implicant" in K-Map terminology.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Any valid rectangular grouping of 1s in a K-Map (groups must be powers of 2: 1, 2, 4, 8, 16). Every implicant corresponds to a valid product term.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q39</span> Define a "Prime Implicant" (PI).</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A group of 1s that is as large as possible. If an implicant cannot be combined with another implicant to form a larger group of 2, 4, or 8, it is "Prime".</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q40</span> Define an "Essential Prime Implicant" (EPI).</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A Prime Implicant that covers at least one '1' on the K-Map that is NOT covered by any other Prime Implicant. 
+                <br><strong>Rule:</strong> All EPIs must unconditionally be included in the final minimized boolean expression.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q41</span> What is a "Don't Care" (X) condition in digital logic?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> An input combination that is physically impossible to occur in the system (e.g., states 10-15 in a BCD counter), or an input condition where the output response doesn't matter. In a K-Map, we can optimally choose to treat 'X' as a 1 or a 0 to make our groups as large as possible.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q42</span> <span class="tricky-badge">Tricky</span> Can an Essential Prime Implicant consist entirely of Don't Cares?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> <strong>NO.</strong> A valid prime implicant must cover at least one actual '1'. If you circle a group of pure 'X's, you are adding unnecessary logic hardware to the chip to calculate an output you explicitly don't care about!</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q43</span> Explain the wrap-around property of a K-Map.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> The left edge is mathematically adjacent to the right edge, and the top edge is adjacent to the bottom edge. For example, in a 4-variable map, the four corner cells can be grouped together into a single group of 4 (eliminating 2 variables).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q44</span> Up to how many variables is a K-Map practical? What do we use for larger expressions?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> K-Maps are practical for up to 4 variables (2D grid). 5-variable maps require two layered 2D grids, and 6 is extremely difficult to visualize. For anything > 4 variables, CAD tools use the <strong>Quine-McCluskey (Tabular) Algorithm</strong> or heuristic logic minimizers (Espresso algorithm).</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q45</span> How does K-Map minimization help eliminate Static-1 Hazards?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A Static-1 Hazard occurs when two adjacent 1s in a K-Map are placed in different groups, and the input transitions between them. Due to unequal propagation delays, the output might momentarily dip to 0. You fix this by explicitly drawing a "redundant" circle that overlaps the two groups, adding the <strong>Consensus Term</strong> to the logic equation.</p>
+            </div>
+        </div>
+
+        <!-- SVG DIAGRAM: KMAP -->
+        <div class="svg-container">
+            <h5 class="text-dark mb-3">4-Variable K-Map (Example)</h5>
+            <table class="kmap-table">
+                <tr>
+                    <td style="border:none"></td>
+                    <th style="border:none">00</th>
+                    <th style="border:none">01</th>
+                    <th style="border:none">11</th>
+                    <th style="border:none">10</th>
+                </tr>
+                <tr>
+                    <th style="border:none">00</th>
+                    <td>0</td><td>1</td><td class="bg-warning">1</td><td>0</td>
+                </tr>
+                <tr>
+                    <th style="border:none">01</th>
+                    <td>0</td><td>1</td><td class="bg-warning">1</td><td>0</td>
+                </tr>
+                <tr>
+                    <th style="border:none">11</th>
+                    <td class="bg-info text-white">1</td><td class="bg-info text-white">1</td><td>0</td><td>0</td>
+                </tr>
+                <tr>
+                    <th style="border:none">10</th>
+                    <td class="bg-info text-white">1</td><td class="bg-info text-white">1</td><td>0</td><td>0</td>
+                </tr>
+            </table>
+            <p class="mt-3 small text-muted">Yellow Implicant = 4 cells (eliminates 2 vars). Blue Implicant = 4 cells.</p>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q46</span> <span class="tricky-badge">Whiteboard</span> Minimize $F(A,B,C,D) = \Sigma m(0,1,2,3...15)$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> If all minterms from 0 to 15 are 1, the entire K-map is filled with 1s. This forms a single massive group of 16. All variables are eliminated. 
+                <br><strong>Answer: $F = 1$.</strong></p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q47</span> <span class="tricky-badge">Whiteboard</span> Minimize a 3-variable function $F = \Sigma m(0, 2, 4, 6)$.</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Let the variables be $A, B, C$. The binary representations are 000, 010, 100, 110. Notice that in all four cases, the LSB ($C$) is exactly 0. The other variables ($A$ and $B$) change through all combinations. In a K-Map, this forms a column (or wrap-around edges) of 4.
+                <br><strong>Answer: $F = C'$.</strong></p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q48</span> What is a "Checkerboard" K-Map pattern? Can it be minimized?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> A pattern where 1s and 0s alternate completely, meaning no two 1s are adjacent horizontally or vertically. This pattern <strong>cannot be minimized</strong> using AND/OR logic. It is the signature footprint of <strong>XOR and XNOR</strong> parity functions.</p>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="qa-header"><span class="q-number">Q49</span> Is it possible for a K-Map to have multiple valid, fully minimized solutions?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Yes. If a K-Map contains multiple non-essential Prime Implicants that overlap, a designer can choose different combinations of these implicants to cover the remaining 1s, resulting in different (but logically equivalent and equally minimized) algebraic expressions.</p>
+            </div>
+        </div>
+
+        <div class="qa-card border-success border-2">
+            <div class="qa-header bg-success text-white"><span class="q-number bg-dark">Q50</span> The Final Test: Why don't modern VLSI engineers solve K-maps by hand?</div>
+            <div class="qa-body">
+                <p><strong>Answer:</strong> Modern ASICs contain billions of gates mapping to equations with hundreds of variables. Humans use K-maps for 4-variable textbook problems to understand the <em>concept</em> of logic minimization. In reality, Logic Synthesis tools (like Synopsys Design Compiler) use complex heuristic algebraic algorithms to minimize logic instantly across the entire SoC.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-center text-white py-4 mt-5 border-top border-secondary">
+        <p class="mb-0">© 2026 Complete VLSI Interview Handbook. Crafted for silicon engineers.</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

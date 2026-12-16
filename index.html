@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLSI & Silicon Engineering Handbook</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: #111827;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-header {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 80px 0 60px 0;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.05), rgba(6, 182, 212, 0.05));
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chapter-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            opacity: 0.9;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 12px 30px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        /* High visibility chapter titles */
+        .chapter-card h4 {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .chapter-icon {
+            font-size: 1.75rem;
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .part-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            color: #e5e7eb;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .part-link:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #ffffff;
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(4px);
+        }
+
+        .part-link i {
+            margin-right: 10px;
+            color: var(--accent-blue);
+            font-size: 0.8em;
+        }
+
+        .badge-module {
+            background: rgba(59, 130, 246, 0.12);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        footer {
+            background-color: #05070b;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            padding: 35px 0;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        .author-credit {
+            font-family: 'JetBrains Mono', monospace;
+            color: #38bdf8;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Header -->
+    <header class="dashboard-header text-center">
+        <div class="container position-relative">
+            <div class="mb-3 d-inline-block p-3 rounded-circle bg-dark border border-secondary shadow-lg">
+                <i class="fa-solid fa-microchip fa-3x text-info"></i>
+            </div>
+            <h1 class="display-5 hero-title fw-bold mb-3">Silicon & RTL Engineering Masterclass</h1>
+            <p class="lead text-muted mx-auto" style="max-width: 650px;">
+                A rigorous, deep-dive technical blueprint covering digital logic, HDL architecture, transistor physics, timing closure, and physical layout.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Navigation Grid -->
+    <main class="container mb-5">
+        <div class="row g-4">
+
+            <!-- Chapter 1: Digital Electronics -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h4 class="mb-2">1. Digital Electronics</h4>
+                    <span class="badge-module">4 Parts</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="digital_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Logic Gates & K-Maps</a>
+                        <a href="digital_part2.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> MUX, Decoders & Adders</a>
+                        <a href="digital_part3.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Latches, FFs & Counters</a>
+                        <a href="digital_part4.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> FSMs & Hazards</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 2: Verilog HDL -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-code"></i></div>
+                    <h4 class="mb-2">2. Verilog HDL</h4>
+                    <span class="badge-module">4 Parts</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="verilog_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Simulation & Event Queue</a>
+                        <a href="verilog_part2.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Blocking vs Non-Blocking</a>
+                        <a href="verilog_part3.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Tasks, FSMs & Params</a>
+                        <a href="verilog_part4.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Testbenches & Debugging</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 3: CMOS Basics -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h4 class="mb-2">3. CMOS & VLSI Basics</h4>
+                    <span class="badge-module">3 Parts</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="cmos_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> MOSFETs, VTC & Noise Margins</a>
+                        <a href="cmos_part2.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Power, Delay & Short-Channels</a>
+                        <a href="cmos_part3.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Latch-up, EM & IR Drop</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 4: STA -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                    <h4 class="mb-2">4. Static Timing Analysis</h4>
+                    <span class="badge-module">2 Parts</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="sta_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Setup/Hold, Slack & Skew</a>
+                        <a href="sta_part2.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> PVT, OCV, AOCV & CPPR</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 5: Physical Design -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h4 class="mb-2">5. Physical Design</h4>
+                    <span class="badge-module">2 Parts</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="pd_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Floorplanning & Placement</a>
+                        <a href="pd_part2.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> CTS, Routing & DRC/LVS</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 6: SoC Architecture & CDC -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-memory"></i></div>
+                    <h4 class="mb-2">6. SoC & CDC</h4>
+                    <span class="badge-module">2 Parts</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="soc_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> SRAM, DRAM & CDC FIFOs</a>
+                        <a href="soc_part2.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> AMBA (APB, AHB, AXI) & DMA</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 7: DFT -->
+            <div class="col-md-6 col-lg-4 mx-auto">
+                <div class="card chapter-card p-4">
+                    <div class="chapter-icon"><i class="fa-solid fa-microscope"></i></div>
+                    <h4 class="mb-2">7. Design for Testability</h4>
+                    <span class="badge-module">1 Part</span>
+                    <div class="d-flex flex-column gap-1 mt-2">
+                        <a href="dft_part1.html" class="part-link"><i class="fa-solid fa-chevron-right"></i> Scan, ATPG, BIST & JTAG</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Professional Footer with Updated Compilation Credit -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 text-light opacity-75">Pushing bits, closing timing, and building silicon dreams.</p>
+            <p class="mb-0">Curated, compiled, and forged through open-source collaboration and late-night debugging by <span class="author-credit">A</span>.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
